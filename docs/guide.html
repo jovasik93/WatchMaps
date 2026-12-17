@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Watch Maps — руководство пользователя</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: #15161b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    background: #F8F7FC; page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .content { position: relative; height: 100%; padding: 16mm 16mm 17mm; display: flex; flex-direction: column; }
+  .glow {
+    position: absolute; right: -40mm; top: -50mm; width: 130mm; height: 130mm; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(108,77,255,.13) 0%, rgba(108,77,255,.06) 45%, rgba(108,77,255,0) 70%);
+  }
+  .ghost {
+    position: absolute; right: 13mm; top: 24mm; font-size: 64pt; font-weight: 800;
+    color: rgba(108,77,255,.08); letter-spacing: -3px; line-height: 1;
+  }
+  .kicker {
+    font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+    color: #6C4DFF;
+  }
+  h2 {
+    font-size: 25pt; line-height: 1.12; letter-spacing: -1.2px; font-weight: 800; margin: 2.5mm 0 0;
+  }
+  .lead {
+    font-size: 11pt; line-height: 1.5; color: #55566a; margin: 4mm 0 0; max-width: 140mm;
+  }
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 9mm; margin-top: 8mm;
+  }
+  .feature { display: flex; gap: 3mm; }
+  .feature .dot {
+    flex: 0 0 auto; width: 2.1mm; height: 2.1mm; border-radius: 50%; background: #6C4DFF; margin-top: 1.7mm;
+  }
+  .feature b { display: block; font-size: 10.5pt; font-weight: 700; letter-spacing: -0.2px; }
+  .feature span { display: block; font-size: 9.4pt; line-height: 1.4; color: #4c4d5e; margin-top: 0.6mm; }
+  .watches {
+    display: flex; justify-content: center; align-items: flex-end; gap: 8mm;
+    margin-top: 8mm; margin-bottom: 6mm;
+  }
+  .watches.four { gap: 5mm; }
+  figure.shot { margin: 0; text-align: center; width: 52mm; }
+  .watches.four figure.shot { width: 39mm; }
+  .watch {
+    width: 50mm; height: 50mm; border-radius: 50%; overflow: hidden; margin: 0 auto;
+    background: #0b0b0f;
+    box-shadow: 0 0 0 1.5mm #1c1d25, 0 0 0 1.9mm #343642, 0 5mm 10mm rgba(30,18,80,.20);
+  }
+  .watches.four .watch { width: 37mm; height: 37mm; }
+  .watch img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  figure.shot figcaption {
+    margin-top: 4.6mm; font-size: 8.2pt; color: #6a6b7c; line-height: 1.25;
+  }
+  .watches.four figure.shot figcaption { font-size: 7.6pt; margin-top: 4mm; }
+  .tip {
+    margin-top: 7mm; background: #EFEAFF; border-left: 1.3mm solid #6C4DFF; border-radius: 2mm;
+    padding: 4mm 5mm 4.2mm; font-size: 9.4pt; line-height: 1.42; color: #2b2250;
+  }
+  .tip b { color: #4b2fd6; }
+  .footer {
+    position: absolute; left: 16mm; right: 16mm; bottom: 8.5mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 7.6pt; color: #8b8c9c;
+  }
+  .footer .brand { font-weight: 700; color: #a2a3b4; letter-spacing: .04em; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    background:
+      radial-gradient(90mm 70mm at 84% 22%, rgba(124,92,255,.38) 0%, rgba(124,92,255,0) 70%),
+      radial-gradient(100mm 80mm at 10% 100%, rgba(20,196,166,.20) 0%, rgba(20,196,166,0) 70%),
+      linear-gradient(160deg, #101119 0%, #0a0b10 55%, #06070a 100%);
+    color: #fff;
+  }
+  .cover .content { padding: 20mm 18mm 16mm; display: flex; flex-direction: column; }
+  .brandline { display: flex; align-items: center; gap: 3mm; }
+  .brandline .mark {
+    width: 9mm; height: 9mm; border-radius: 50%; position: relative;
+    background: linear-gradient(140deg, #8f72ff, #5a3fe6);
+    box-shadow: 0 0 6mm rgba(124,92,255,.55);
+  }
+  .brandline .mark:after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+    transform: translate(-50%, -50%);
+    border-left: 1.7mm solid transparent; border-right: 1.7mm solid transparent; border-bottom: 3.4mm solid #fff;
+  }
+  .brandline .word { font-size: 11pt; font-weight: 700; letter-spacing: .02em; }
+  .brandline .word span { color: #b9a9ff; font-weight: 500; }
+  .cover h1 {
+    font-size: 54pt; line-height: 0.98; letter-spacing: -2.6px; font-weight: 800; margin: 26mm 0 0;
+  }
+  .cover .sub {
+    font-size: 17pt; font-weight: 600; color: #c9c3ee; margin-top: 5mm; letter-spacing: -0.4px;
+  }
+  .cover .desc {
+    font-size: 10.5pt; line-height: 1.55; color: #9d9cb4; margin-top: 6mm; max-width: 128mm;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 8mm; }
+  .chip {
+    font-size: 8.4pt; font-weight: 600; color: #ded9ff; padding: 1.8mm 3.6mm; border-radius: 20mm;
+    background: rgba(255,255,255,.07); border: 0.3mm solid rgba(255,255,255,.16);
+  }
+  .cover-watch {
+    position: absolute; right: 16mm; bottom: 44mm; width: 86mm; height: 86mm; border-radius: 50%;
+    overflow: hidden; background: #0b0b0f;
+    box-shadow: 0 0 0 2.6mm #1c1d27, 0 0 0 3.3mm #2b2d3a, 0 10mm 22mm rgba(60,40,160,.45);
+  }
+  .cover-watch img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .cover .cover-bottom {
+    position: absolute; left: 18mm; right: 18mm; bottom: 14mm;
+    display: flex; justify-content: space-between; font-size: 7.8pt; color: #6f7086;
+  }
+
+  /* ---------- last page ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 7mm; }
+  .block { background: #fff; border-radius: 3mm; padding: 5mm 5.5mm; box-shadow: 0 1mm 4mm rgba(30,20,90,.06); }
+  .block h3 { font-size: 10.6pt; margin: 0 0 2mm; font-weight: 700; letter-spacing: -0.2px; }
+  .block p, .block li { font-size: 8.8pt; line-height: 1.42; color: #4a4b5c; margin: 0; }
+  .block ul, .block ol { margin: 0; padding-left: 4.5mm; }
+  .block li { margin-top: 1.2mm; }
+  .block code {
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8pt;
+    background: #f0eefb; border-radius: 1mm; padding: 0.3mm 1.2mm; color: #3b2f8f;
+  }
+  .codeblock {
+    margin-top: 2.5mm; background: #14131c; color: #d9d5ff; border-radius: 2mm;
+    padding: 3mm 3.5mm; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 7.8pt; line-height: 1.6;
+  }
+  .codeblock .c { color: #8a87a3; }
+  .closing {
+    margin-top: auto; padding-top: 8mm; text-align: center; font-size: 10.5pt; color: #5a4fb0;
+    font-weight: 600; letter-spacing: -0.2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="page cover">
+  <div class="content">
+    <div class="brandline">
+      <div class="mark"></div>
+      <div class="word">Watch Maps <span>· Wear OS</span></div>
+    </div>
+    <h1>Watch&nbsp;Maps</h1>
+    <div class="sub">Карта, поиск и навигация на запястье</div>
+    <p class="desc">
+      Полноценная карта OpenStreetMap для круглых часов: маршруты и подсказки прямо в Always-On Display,
+      офлайн-карты, поиск мест и категории «рядом со мной». Работает без телефона, аккаунта и API-ключей.
+    </p>
+    <div class="chips">
+      <span class="chip">Карта</span>
+      <span class="chip">Поиск</span>
+      <span class="chip">Маршруты</span>
+      <span class="chip">AOD-навигация</span>
+      <span class="chip">Офлайн-карты</span>
+    </div>
+  </div>
+  <div class="cover-watch"><img src="heading-arrow.png" alt="Watch Maps"></div>
+  <div class="cover-bottom">
+    <span>Руководство пользователя · версия 1.36</span>
+    <span>© OpenStreetMap contributors</span>
+  </div>
+</section>
+
+<!-- ================= 01 OVERVIEW ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">01</div>
+  <div class="content">
+    <div class="kicker">01 · Обзор</div>
+    <h2>Всё нужное — на запястье</h2>
+    <p class="lead">
+      Watch Maps — самостоятельное приложение для Wear OS. Карта, поиск мест, маршруты и навигация
+      работают прямо на часах: без телефона и без регистрации. Карта построена на данных OpenStreetMap —
+      приложение не использует брендинг и сервисы Яндекс.Карт.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>Живая карта</b><span>Полноэкранная карта OpenStreetMap в тёмной и светлой теме: плавный зум жестами, кнопками и вращающимся безелем.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Поиск и категории</b><span>По названию или адресу через Nominatim плюс быстрые категории рядом: кофе, еда, аптека, продукты, банкомат и ещё десять.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Маршруты</b><span>Пешком, на велосипеде, на машине и на метро: время, расстояние и цветная линия на карте.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>AOD-навигация</b><span>Манёвр, дистанция, улица и остаток пути на чёрном экране — без карты и лишних деталей.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Офлайн-карты</b><span>Добавьте город — просмотренные тайлы сохранятся и будут работать без сети.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Избранное и настройки</b><span>Закрепляйте адреса, выбирайте стиль карты и размер стрелки — всё хранится на часах.</span></div></div>
+    </div>
+    <div class="watches">
+      <figure class="shot">
+        <div class="watch"><img src="map-dark.png" alt="Карта"></div>
+        <figcaption>Карта в тёмной теме</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="search.png" alt="Поиск"></div>
+        <figcaption>Поиск по названию</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="route-walking.png" alt="Маршрут"></div>
+        <figcaption>Пеший маршрут</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>Телефон не нужен.</b> Приложение standalone: карта, поиск и маршруты берутся из открытых сервисов OpenStreetMap напрямую с часов — нужен только интернет.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>02 / 09</span></div>
+</section>
+
+<!-- ================= 02 MAP ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">02</div>
+  <div class="content">
+    <div class="kicker">02 · Карта</div>
+    <h2>Карта, которая понимает вас</h2>
+    <p class="lead">
+      На круглом экране карта занимает всё пространство. Точка «вы здесь» в движении превращается
+      в стрелку по направлению движения, а карта сама следит за вами, пока вы её не сдвинете.
+      Безель плавно меняет масштаб, а кнопка слева включает вращение карты по курсу.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>Тёмная и светлая темы</b><span>Тёмный стиль бережёт глаза вечером, светлый хорошо читается на солнце. Переключение — в настройках.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Стрелка и курс</b><span>В движении по GPS-курсу, на месте — компактная точка. Если GPS-провайдер не сообщает курс, он вычисляется по двум последним точкам. Кнопка слева включает вращение карты по направлению движения или фиксирует север; вращение плавное. Между GPS-фиксами стрелка плавно переезжает по линии маршрута, а не прыгает.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Жесты и безель</b><span>Перетаскивание, пинч и двойной тап. Вращение безеля или цифровой головки плавно меняет масштаб.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Пин по долгому нажатию</b><span>Приложение определяет адрес: улицу, дом и расстояние до вас.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Размер стрелки</b><span>Маленькая, средняя или большая — на выбор.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Собственный рендерер</b><span>Карта рисуется своим тайловым движком: быстро и предсказуемо на часах, без OpenGL и сторонних виджетов.</span></div></div>
+    </div>
+    <div class="watches">
+      <figure class="shot">
+        <div class="watch"><img src="heading-arrow.png" alt="Стрелка"></div>
+        <figcaption>Стрелка по направлению движения</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="map-light.png" alt="Светлая тема"></div>
+        <figcaption>Светлая тема</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="pin-address.png" alt="Адрес"></div>
+        <figcaption>Адрес под пином</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>Совет.</b> Поверните безель — масштаб меняется плавно, и это самый быстрый способ приблизить карту, особенно в перчатках. Кнопка слева с круговой стрелкой переключает карту «по курсу» и «на север».</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>03 / 09</span></div>
+</section>
+
+<!-- ================= 03 SEARCH ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">03</div>
+  <div class="content">
+    <div class="kicker">03 · Поиск</div>
+    <h2>Место и ближайшие точки</h2>
+    <p class="lead">
+      Введите название или адрес — поиск идёт по OpenStreetMap через Nominatim, а при его
+      недоступности — через резервный Photon. Для частых задач есть быстрые категории: они ищут
+      места рядом с вами и показывают расстояние. Недавние запросы открываются, когда поле пустое.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>Поиск по названию</b><span>Улицы, дома, организации и города. Клавиатура Wear поддерживает голосовой ввод. Если Nominatim недоступен или ничего не нашёл, срабатывает резервный геокодер Photon.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Категории рядом</b><span>«Кофе», «Аптека», «Продукты» и «Банкомат» вынесены на экран поиска.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Ещё семнадцать категорий</b><span>За кнопкой «⋯»: еда, зоомагазин, заправка, парковка, отель, больница, кино, бар, остановка, спорт, ТЦ, электрозарядка, поликлиника, детская площадка, велопарковка, почта, парк.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Сортировка по близости</b><span>Результаты показывают метры или километры до вас.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Карточка места</b><span>Тап открывает карточку с адресом, расстоянием, кнопками «Маршрут» и «☆» (избранное).</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Только по нажатию</b><span>Запросы к поиску уходят, только когда вы сами ищете, — без фоновых опросов.</span></div></div>
+    </div>
+    <div class="watches">
+      <figure class="shot">
+        <div class="watch"><img src="nearby-search.png" alt="Поиск кофе"></div>
+        <figcaption>«Кофе» рядом</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="nearby-food.png" alt="Еда"></div>
+        <figcaption>Ближайшие кафе и рестораны</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="nearby-categories.png" alt="Категории"></div>
+        <figcaption>Полный список категорий</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>Совет.</b> Категорию можно не выбирать: введите «кафе», «аптека» или «cafe» в строку поиска — приложение само поймёт и покажет ближайшие места к вам.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>04 / 09</span></div>
+</section>
+
+<!-- ================= 04 ROUTES ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">04</div>
+  <div class="content">
+    <div class="kicker">04 · Маршруты</div>
+    <h2>Маршрут за пару секунд</h2>
+    <p class="lead">
+      Откройте карточку места, выберите «Маршрут» и профиль — пешком, на велосипеде, на машине
+      или на метро. Дорожные маршруты считает OSRM, метро Москвы — встроенная схема
+      OpenStreetMap.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>Четыре профиля</b><span>Пешком, велосипед, машина и метро — у каждого своя сеть и своя скорость. Для дорожных профилей OSRM и для метро доступно до трёх вариантов: выберите карточку «Вариант N».</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Цветная линия</b><span>Зелёная — пешком, оранжевая — велосипед, синяя — машина; метро — цветами самих линий (1 — красная, 2 — зелёная, 6 — оранжевая…). Точки старта и финиша отмечены на карте, она кадрирует маршрут целиком.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Метро</b><span>Метро Москвы — по встроенной схеме OpenStreetMap: линии, направления, пересадки, инструкции «сесть / выйти», время в пути оценочное. Входы и выходы станций взяты из OSM: для посадки выбирается ближайший вход, для финиша — ближайший выход. До трёх вариантов маршрута для разных линий и станций. Пересадка — отдельная карточка «Пересадка на «…»» с указанием следующей линии. На каждом этапе написано, что делать: пройти, сесть на линию, выйти.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Точки этапов</b><span>Начало и конец каждого этапа отмечены на карте цветной точкой: её цвет подсказывает следующий этап. Пройденная часть маршрута закрашивается серым, оставшаяся — цветом профиля или линии метро. До нажатия кнопки навигация не запускается: маршрут можно спокойно посмотреть. Нажмите «▶ Пошли» (пешком) или «▶ Поехали» — карта сразу откроется и начнёт вести вас по маршруту; стрелка плавно движется по линии, а карта центрируется на ней и едет за вами. Над картой — ряд этапов: нажмите на нужный, чтобы приблизить его. В карточке маршрута можно сохранить пункт как «Дом» или «Работа»; история последних маршрутов показывается в поиске.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Пошаговые подсказки</b><span>Для дорожных профилей — манёвры OSRM; для метро — этапы поездки: пешком, линия, пересадка.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Онлайн-расчёт</b><span>Дорожным профилям нужен интернет; метро Москвы считается по встроенной схеме и строится без сети, а пешие участки при наличии сети прокладываются по улицам. У запросов есть таймауты, поэтому загрузка не зависает.</span></div></div>
+    </div>
+    <div class="watches four">
+      <figure class="shot">
+        <div class="watch"><img src="route-metro.png" alt="Метро"></div>
+        <figcaption>Метро: пересадка на другую линию</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="route-walking.png" alt="Пешком"></div>
+        <figcaption>Пешком</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="route-cycling.png" alt="Велосипед"></div>
+        <figcaption>Велосипед</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="route-driving.png" alt="Машина"></div>
+        <figcaption>Машина</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>Подсказка по цвету:</b> пеший маршрут — зелёный, велосипедный — оранжевый, автомобильный — синий; метро — цветами самих линий (OpenStreetMap), пешие участки — зелёные. В профиле «Метро» — только метро и пешие участки: автобусы, трамваи и электрички не используются.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>05 / 09</span></div>
+</section>
+
+<!-- ================= 05 AOD ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">05</div>
+  <div class="content">
+    <div class="kicker">05 · Навигация и Always-On Display</div>
+    <h2>Подсказки, которые не будят экран</h2>
+    <p class="lead">
+      Когда часы уходят в Always-On Display, Watch Maps показывает упрощённый чёрно-белый экран:
+      только следующая подсказка. Карта в AOD не загружается и не отрисовывается.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>Манёвр и дистанция</b><span>Крупная стрелка поворота, «Через 80 м», улица или подсказка метро (следующая линия, пересадка или выход) и полоса прогресса маршрута. Если вы отклонились от линии — «Вне маршрута».</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Остаток пути</b><span>Расстояние, время и ETA (примерное время прибытия) — одной строкой внизу экрана.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Компас без маршрута</b><span>Стрелка «куда смотрите» по датчику вращения и сторона света.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Вибрация на повороты</b><span>Сигнал заранее (30 м пешком / 90 м велосипед / 200 м машина), двойной перед манёвром, отдельные сигналы перед пересадкой и по прибытии.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Экономия батареи</b><span>Перерисовка при смене манёвра или заметном изменении дистанции (шаг 20/50/100 м), не чаще раза в 3 секунды; компас — шаг 10°, не чаще раза в 2 секунды.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Защита от выгорания</b><span>Раз в минуту содержимое AOD сдвигается на 3 dp по девятипозиционному циклу; стрелка компаса контурная, фон чёрный.</span></div></div>
+    </div>
+    <div class="watches">
+      <figure class="shot">
+        <div class="watch"><img src="aod-navigation.png" alt="AOD навигация"></div>
+        <figcaption>Манёвр и дистанция</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="aod-arrive.png" alt="Прибытие"></div>
+        <figcaption>Финиш</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="aod-compass.png" alt="Компас"></div>
+        <figcaption>Компас в AOD</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>В AOD приложение остаётся активным:</b> оно не возвращается на циферблат по таймауту, пока открыто. Подробнее — на странице 09.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>06 / 09</span></div>
+</section>
+
+<!-- ================= 06 OFFLINE ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">06</div>
+  <div class="content">
+    <div class="kicker">06 · Офлайн-карты</div>
+    <h2>Тайлы копятся сами</h2>
+    <p class="lead">
+      Добавьте город или населённый пункт в раздел «Офлайн-карты». Дальше ничего не нужно нажимать:
+      каждый тайл, который загрузила карта, автоматически сохраняется в этот регион.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>Поиск города</b><span>По названию — подойдёт любой населённый пункт из OpenStreetMap.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Накопление по просмотру</b><span>В списке и в настройках видно, сколько тайлов и мегабайт уже сохранено.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Открыть регион</b><span>Тап по региону показывает его на карте.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Удаление</b><span>Кнопка «✕» стирает регион вместе с сохранёнными тайлами.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Работа без сети</b><span>Сохранённые тайлы используются раньше сети — там, где вы уже смотрели карту, она работает офлайн.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Автообновление</b><span>Тайлы старше недели при следующем просмотре перекачиваются, если карта изменилась; без сети показывается сохранённая версия.</span></div></div>
+    </div>
+    <div class="watches">
+      <figure class="shot">
+        <div class="watch"><img src="offline-city.png" alt="Регион добавлен"></div>
+        <figcaption>Регион добавлен</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="offline-summary.png" alt="Счётчик"></div>
+        <figcaption>Счётчик в настройках</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="offline-map.png" alt="Офлайн-карта"></div>
+        <figcaption>Карта без сети</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>Без массовой загрузки.</b> Сохраняется только то, что вы реально посмотрели, — это соответствует политике тайлов OpenStreetMap.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>07 / 09</span></div>
+</section>
+
+<!-- ================= 07 FAVORITES & SETTINGS ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">07</div>
+  <div class="content">
+    <div class="kicker">07 · Избранное и настройки</div>
+    <h2>Любимые места под рукой</h2>
+    <p class="lead">
+      Частые адреса можно сохранять прямо на часах: звёздочка в карточке места — и оно в избранном.
+      Все настройки собраны в одном списке.
+    </p>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><b>☆ / ★ в карточке</b><span>Звёздочка сохраняет адрес на часах; нажмите ещё раз, чтобы убрать из избранного.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Список избранного</b><span>Открывается из настроек; тап по месту переносит карту к нему.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Стиль карты</b><span>Тёмный или светлый — переключение одним нажатием.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Размер стрелки</b><span>Маленькая, средняя или большая.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>Офлайн-карты</b><span>Регионы и счётчики сохранённых тайлов.</span></div></div>
+      <div class="feature"><div class="dot"></div><div><b>GPS и данные</b><span>Координаты вашего положения и подпись данных OpenStreetMap внизу карты.</span></div></div>
+    </div>
+    <div class="watches">
+      <figure class="shot">
+        <div class="watch"><img src="favorites-star.png" alt="Звёздочка"></div>
+        <figcaption>Звёздочка в карточке</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="favorites-list.png" alt="Избранное"></div>
+        <figcaption>Список избранного</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="watch"><img src="marker-setting.png" alt="Настройки"></div>
+        <figcaption>Настройки</figcaption>
+      </figure>
+    </div>
+    <div class="tip"><b>Локально.</b> Избранное и настройки хранятся на часах и не отправляются в сеть.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>08 / 09</span></div>
+</section>
+
+<!-- ================= 08 GOOD TO KNOW ================= -->
+<section class="page">
+  <div class="glow"></div>
+  <div class="ghost">08</div>
+  <div class="content">
+    <div class="kicker">08 · Хорошо знать</div>
+    <h2>Приложение остаётся на экране</h2>
+    <p class="lead">
+      Wear OS любит возвращать на циферблат по бездействию. Пока Watch Maps открыто — в обычном режиме
+      или в AOD — система этого не делает: приложение использует механизм Ongoing Activity.
+    </p>
+    <div class="cols">
+      <div class="block">
+        <h3>Установка на часы</h3>
+        <ol>
+          <li>На часах: <b>Настройки → Система → О часах → номер сборки</b> — нажать 7 раз.</li>
+          <li><b>Настройки → Система → Для разработчиков</b>: включить «Отладка по ADB» и «Отладка по Wi‑Fi».</li>
+          <li><b>Настройки → Подключения → Wi‑Fi</b>: узнать IP-адрес часов.</li>
+          <li>На компьютере выполнить команды ниже — приложение появится в списке приложений часов.</li>
+        </ol>
+        <div class="codeblock">
+          adb connect <span class="c">&lt;IP_часов&gt;</span>:5555<br>
+          adb install -r WatchMaps-1.36.apk
+        </div>
+      </div>
+      <div class="block">
+        <h3>Что важно знать</h3>
+        <ul>
+          <li><b>Уведомления.</b> Для удержания на экране нужен Wear OS 5+ и разрешение на уведомления (Android 13+). Оно запрашивается при первом запуске вместе с геолокацией.</li>
+          <li><b>Как это работает.</b> В шторке появляется уведомление «Навигация» или «Watch Maps»; когда вы выходите из приложения, оно снимается, и часы снова возвращаются на циферблат по таймауту.</li>
+          <li><b>Геолокация.</b> Нужна для точки «вы здесь» и поиска рядом; без неё карта и поиск по названию работают.</li>
+          <li><b>Если отклонились от маршрута.</b> Небольшое смещение GPS (до 30 м) прилипает к линии маршрута. При уходе с линии больше чем на 80 м (на перегонах метро — 300 м) пройденная часть на карте фиксируется, появляется плашка «Вне маршрута · Заново», а в AOD — «Вне маршрута». Если отклонение держится около 6 секунд, маршрут перестраивается автоматически от текущего места; «Заново» на карте перестраивает сразу. Если пересчитать не удалось, прежний маршрут остаётся.</li>
+          <li><b>Интернет.</b> Нужен для карты, поиска и маршрутов. Сохранённые тайлы офлайн-карт работают без сети.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:5mm;">
+      <div class="block">
+        <h3>Требования</h3>
+        <p>Часы Wear OS (minSdk 30). Ongoing Activity — Wear OS 5 и новее. Круглый экран, интернет для онлайн-карты, поиска и маршрутов.</p>
+      </div>
+      <div class="block">
+        <h3>Данные и лицензии</h3>
+        <p>Карта — © OpenStreetMap contributors, ODbL. Тайлы — tile.openstreetmap.org. Поиск и обратное геокодирование — Nominatim; резервный геокодер — Photon. Маршруты — OSRM (routing.openstreetmap.de), схема метро Москвы — OpenStreetMap. Приложение не использует Яндекс.Карты.</p>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:5mm;">
+      <div class="block">
+        <h3>Совет</h3>
+        <p>Перед поездкой откройте карту города с интернетом и добавьте его в офлайн-карты — тайлы будут накапливаться сами, пока вы смотрите карту.</p>
+      </div>
+      <div class="block">
+        <h3>О приложении</h3>
+        <p>Watch Maps 1.36 (сборка 37). Интерфейс на русском, Wear Compose Material 3. Приложение standalone — телефон не нужен.</p>
+      </div>
+    </div>
+    <div class="closing">Спасибо, что пользуетесь Watch Maps.</div>
+  </div>
+  <div class="footer"><span class="brand">WATCH MAPS</span><span>09 / 09</span></div>
+</section>
+
+</body>
+</html>
